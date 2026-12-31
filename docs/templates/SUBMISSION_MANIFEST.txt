@@ -2,8 +2,8 @@ SOFTWARE TESTING PROJECT SUBMISSION MANIFEST
 
 Course: Software Testing (2010031410)
 Project: Ticket Booking System
-Milestone: [1 and 2]
-Group number: [ENTER GROUP NUMBER]
+Milestone: 1 and 2
+Group number: N/A (No group number assigned)
 
 TEAM MEMBERS
 
@@ -24,25 +24,40 @@ REPOSITORY
 Repository URL:
 https://github.com/WisamEid/Software-Testing-Ticket-Booking-System
 
-Final commit hash: [ENTER ACTUAL FINAL COMMIT HASH]
-Java version: [ENTER VERIFIED JAVA VERSION]
-Maven version: [ENTER VERIFIED MAVEN VERSION]
+Final commit hash: [TO BE COMPLETED AFTER FINAL COMMIT]
+Java version: OpenJDK Temurin 17.0.21.1
+Maven version: Apache Maven 3.10.3
 Build and test command: mvn clean test
-Test execution result: [PASS / FAIL]
-Number of tests executed: [ENTER ACTUAL TEST COUNT]
+Test execution result: PASS
+Number of tests executed: 38
+Failures: 0
+Errors: 0
+Skipped: 0
 
 REPOSITORY NOTE (MILESTONE 1 -> MILESTONE 2)
 
-This repository is a clean rebuild for the completed Milestone 1 and
-Milestone 2 submission. It provides a transparent Git history for genuine
-Red -> Green -> Refactor TDD cycles and addresses the Milestone 1 feedback.
+This repository was created as a clean rebuild for the Milestone 1 and
+Milestone 2 submission. It is not a continuation of the previous
+Milestone 1 repository history.
+
+The official project specification requires the use of one GitHub
+repository across both milestones. Using a separate repository for
+this submission is a deviation from that repository continuity
+requirement.
 
 Previous Milestone 1 repository:
 https://github.com/WisamEid/Software-Testing-Project
 
-The previous repository's Git history was not altered, copied, or presented
-as the history of this repository. All commit hashes in this submission
-refer to actual commits in the current repository.
+The previous repository remains unchanged. Its Git history was not
+copied or presented as the history of this repository. All commit
+hashes cited in this submission refer to actual commits in the
+current repository.
+
+The current repository documents two complete Red-Green-Refactor
+cycles for the successful booking workflow and invalid booking
+request validation (US1 and US2). US3 contains regression testing
+and refactoring, while US4 contains regression tests. These latter
+activities are not presented as complete Red-Green-Refactor cycles.
 
 AI USE DECLARATION
 
@@ -50,7 +65,7 @@ Select one:
 
 [ ] No generative AI or coding assistant materially influenced assessed work.
 
-[ ] Generative AI or coding assistants materially influenced assessed work,
+[X] Generative AI or coding assistants materially influenced assessed work,
     and the AI Use Log is included in the report appendix.
 
 We confirm that all AI-assisted output was reviewed and verified, all
@@ -60,7 +75,8 @@ test results, references, or contribution evidence was fabricated.
 CONTRIBUTION DECLARATION
 
 We confirm that the contribution matrix and repository history accurately
-represent the work of the team.
+represent the work of the team, subject to review and confirmation by
+all listed members.
 
 Names and signatures or typed confirmations:
 
