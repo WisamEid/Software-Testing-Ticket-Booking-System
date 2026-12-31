@@ -24,7 +24,7 @@ public class BookingManager {
             return new BookingResult(false, null);
         }
 
-        if (eventRepository.isSoldOut(request.eventId())) {
+        if (!isEventAvailable(request.eventId())) {
             return new BookingResult(false, null);
         }
 
@@ -39,6 +39,10 @@ public class BookingManager {
         notificationService.sendConfirmation(request, transactionId);
 
         return new BookingResult(true, transactionId);
+    }
+
+    private boolean isEventAvailable(String eventId) {
+        return !eventRepository.isSoldOut(eventId);
     }
 
     private boolean isValidRequest(BookingRequest request) {
