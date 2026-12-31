@@ -17,7 +17,7 @@ public class BookingManager {
 
     public BookingResult book(BookingRequest request) {
 
-        if (request == null) {
+        if (!isValidRequest(request)) {
             return new BookingResult(false, null);
         }
 
@@ -36,6 +36,17 @@ public class BookingManager {
         notificationService.sendConfirmation(request, transactionId);
 
         return new BookingResult(true, transactionId);
+    }
+
+    private boolean isValidRequest(BookingRequest request) {
+        return request != null
+                && request.customerId() != null
+                && !request.customerId().isBlank()
+                && request.eventId() != null
+                && !request.eventId().isBlank()
+                && request.ticketQuantity() >= 1
+                && request.ticketQuantity() <= 5
+                && request.pricePerTicketInCents() > 0;
     }
 
     private long calculateTotalAmount(BookingRequest request) {
