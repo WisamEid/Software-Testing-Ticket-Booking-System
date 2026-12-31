@@ -24,7 +24,13 @@ REPOSITORY
 Repository URL:
 https://github.com/WisamEid/Software-Testing-Ticket-Booking-System
 
-Final commit hash: [TO BE COMPLETED AFTER FINAL COMMIT]
+Submission baseline commit hash:
+fce608c94a7b0a46025926fe1856ee02b08b6c5e
+
+Note: This is the repository commit immediately before the final
+submission-manifest update. The repository bundle includes the
+subsequent submission documentation commit.
+
 Java version: OpenJDK Temurin 17.0.21.1
 Maven version: Apache Maven 3.10.3
 Build and test command: mvn clean test
@@ -61,16 +67,12 @@ activities are not presented as complete Red-Green-Refactor cycles.
 
 AI USE DECLARATION
 
-Select one:
-
-[ ] No generative AI or coding assistant materially influenced assessed work.
-
-[X] Generative AI or coding assistants materially influenced assessed work,
-    and the AI Use Log is included in the report appendix.
+[X] Generative AI or coding assistants materially influenced assessed
+    work, and the AI Use Log is included in the report appendix.
 
 We confirm that all AI-assisted output was reviewed and verified, all
-submitted work can be explained and modified by the team, and no Git history,
-test results, references, or contribution evidence was fabricated.
+submitted work can be explained and modified by the team, and no Git
+history, test results, references, or contribution evidence was fabricated.
 
 CONTRIBUTION DECLARATION
 
@@ -86,4 +88,4 @@ Names and signatures or typed confirmations:
 
 3. Bilal Najeh Harb: ____________________________
 
-Date: [ENTER SUBMISSION DATE]
+Submission date: 31 December 2026
