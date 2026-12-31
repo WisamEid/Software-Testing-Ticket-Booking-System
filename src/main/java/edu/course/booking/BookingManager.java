@@ -1,3 +1,4 @@
+
 package edu.course.booking;
 
 public class BookingManager {
@@ -8,14 +9,30 @@ public class BookingManager {
     private final IPaymentGateway paymentGateway;
     private final INotificationService notificationService;
     private final IEventRepository eventRepository;
+    private final DiscountCalculator discountCalculator;
 
     public BookingManager(
             IPaymentGateway paymentGateway,
             INotificationService notificationService,
             IEventRepository eventRepository) {
+
+        this(
+                paymentGateway,
+                notificationService,
+                eventRepository,
+                new DiscountCalculator());
+    }
+
+    public BookingManager(
+            IPaymentGateway paymentGateway,
+            INotificationService notificationService,
+            IEventRepository eventRepository,
+            DiscountCalculator discountCalculator) {
+
         this.paymentGateway = paymentGateway;
         this.notificationService = notificationService;
         this.eventRepository = eventRepository;
+        this.discountCalculator = discountCalculator;
     }
 
     public BookingResult book(BookingRequest request) {
@@ -28,8 +45,10 @@ public class BookingManager {
             return new BookingResult(false, null);
         }
 
-        long totalAmountInCents = calculateTotalAmount(request);
-        String transactionId = paymentGateway.processPayment(totalAmountInCents);
+        long finalAmountInCents = calculateFinalAmount(request);
+
+        String transactionId =
+                paymentGateway.processPayment(finalAmountInCents);
 
         if (!isPaymentSuccessful(transactionId)) {
             return new BookingResult(false, null);
@@ -50,7 +69,8 @@ public class BookingManager {
                 && hasValidCustomerId(request)
                 && hasValidEventId(request)
                 && hasValidTicketQuantity(request)
-                && hasValidTicketPrice(request);
+                && hasValidTicketPrice(request)
+                && hasValidDiscountInputs(request);
     }
 
     private boolean hasValidCustomerId(BookingRequest request) {
@@ -70,6 +90,34 @@ public class BookingManager {
 
     private boolean hasValidTicketPrice(BookingRequest request) {
         return request.pricePerTicketInCents() > 0;
+    }
+
+    private boolean hasValidDiscountInputs(BookingRequest request) {
+        try {
+            discountCalculator.calculateDiscountPercentage(
+                    request.customerType(),
+                    request.totalOrdersInLastYear(),
+                    request.subscribedToNewsletter());
+            return true;
+        } catch (IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
+    private long calculateFinalAmount(BookingRequest request) {
+
+        long subtotalInCents = calculateTotalAmount(request);
+
+        int discountPercentage =
+                discountCalculator.calculateDiscountPercentage(
+                        request.customerType(),
+                        request.totalOrdersInLastYear(),
+                        request.subscribedToNewsletter());
+
+        long discountInCents =
+                subtotalInCents * discountPercentage / 100;
+
+        return subtotalInCents - discountInCents;
     }
 
     private long calculateTotalAmount(BookingRequest request) {
