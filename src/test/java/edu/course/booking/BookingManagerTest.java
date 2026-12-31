@@ -69,30 +69,43 @@ class BookingManagerTest {
     private static Stream<Arguments> invalidBookingRequests() {
         return Stream.of(
                 Arguments.of("Null request", (BookingRequest) null),
-
                 Arguments.of("Null customer ID",
                         new BookingRequest(null, "EVENT-001", 1, 1000)),
                 Arguments.of("Empty customer ID",
                         new BookingRequest("", "EVENT-001", 1, 1000)),
                 Arguments.of("Blank customer ID",
                         new BookingRequest("   ", "EVENT-001", 1, 1000)),
-
                 Arguments.of("Null event ID",
                         new BookingRequest("CUST-001", null, 1, 1000)),
                 Arguments.of("Empty event ID",
                         new BookingRequest("CUST-001", "", 1, 1000)),
                 Arguments.of("Blank event ID",
                         new BookingRequest("CUST-001", "   ", 1, 1000)),
-
                 Arguments.of("Quantity below minimum",
                         new BookingRequest("CUST-001", "EVENT-001", 0, 1000)),
                 Arguments.of("Quantity above maximum",
                         new BookingRequest("CUST-001", "EVENT-001", 6, 1000)),
-
                 Arguments.of("Zero ticket price",
                         new BookingRequest("CUST-001", "EVENT-001", 1, 0)),
                 Arguments.of("Negative ticket price",
                         new BookingRequest("CUST-001", "EVENT-001", 1, -1000))
         );
+    }
+
+    @Test
+    void shouldRejectBookingWhenEventIsSoldOut() {
+        BookingRequest request =
+                new BookingRequest("CUST-002", "EVENT-SOLD-OUT", 2, 5000);
+
+        when(eventRepository.isSoldOut("EVENT-SOLD-OUT")).thenReturn(true);
+
+        BookingResult result = bookingManager.book(request);
+
+        assertFalse(result.successful());
+        assertEquals(null, result.transactionId());
+
+        verify(eventRepository).isSoldOut("EVENT-SOLD-OUT");
+        verifyNoInteractions(paymentGateway, notificationService);
+        verifyNoMoreInteractions(eventRepository);
     }
 }
