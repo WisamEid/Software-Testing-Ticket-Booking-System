@@ -1,0 +1,22 @@
+# Maven
+target/
+
+# IDEs
+.idea/
+.vscode/
+
+# Java
+*.class
+
+# Submission artifacts
+submission/
+repository.bundle
+*.zip
+
+# Credentials and local secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*

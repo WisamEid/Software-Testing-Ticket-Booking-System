@@ -1,0 +1,73 @@
+SOFTWARE TESTING PROJECT SUBMISSION MANIFEST
+
+Course: Software Testing (2010031410)
+Project: Ticket Booking System
+Milestone: [1 and 2]
+Group number: [ENTER GROUP NUMBER]
+
+TEAM MEMBERS
+
+1. Name: Wisam Imad Eid
+   Student ID: 2435922
+   GitHub username: WisamEid
+
+2. Name: Mohammad Bassam Ghanayem
+   Student ID: 2431523
+   GitHub username: moh-ghanayem
+
+3. Name: Bilal Najeh Harb
+   Student ID: 2434077
+   GitHub username: Belal-harb
+
+REPOSITORY
+
+Repository URL:
+https://github.com/WisamEid/Software-Testing-Ticket-Booking-System
+
+Final commit hash: [ENTER ACTUAL FINAL COMMIT HASH]
+Java version: [ENTER VERIFIED JAVA VERSION]
+Maven version: [ENTER VERIFIED MAVEN VERSION]
+Build and test command: mvn clean test
+Test execution result: [PASS / FAIL]
+Number of tests executed: [ENTER ACTUAL TEST COUNT]
+
+REPOSITORY NOTE (MILESTONE 1 -> MILESTONE 2)
+
+This repository is a clean rebuild for the completed Milestone 1 and
+Milestone 2 submission. It provides a transparent Git history for genuine
+Red -> Green -> Refactor TDD cycles and addresses the Milestone 1 feedback.
+
+Previous Milestone 1 repository:
+https://github.com/WisamEid/Software-Testing-Project
+
+The previous repository's Git history was not altered, copied, or presented
+as the history of this repository. All commit hashes in this submission
+refer to actual commits in the current repository.
+
+AI USE DECLARATION
+
+Select one:
+
+[ ] No generative AI or coding assistant materially influenced assessed work.
+
+[ ] Generative AI or coding assistants materially influenced assessed work,
+    and the AI Use Log is included in the report appendix.
+
+We confirm that all AI-assisted output was reviewed and verified, all
+submitted work can be explained and modified by the team, and no Git history,
+test results, references, or contribution evidence was fabricated.
+
+CONTRIBUTION DECLARATION
+
+We confirm that the contribution matrix and repository history accurately
+represent the work of the team.
+
+Names and signatures or typed confirmations:
+
+1. Wisam Imad Eid: ______________________________
+
+2. Mohammad Bassam Ghanayem: ____________________
+
+3. Bilal Najeh Harb: ____________________________
+
+Date: [ENTER SUBMISSION DATE]
