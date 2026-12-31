@@ -1,16 +1,20 @@
 package edu.course.booking;
 
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
+
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoMoreInteractions;
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class BookingManagerTest {
@@ -24,53 +28,71 @@ class BookingManagerTest {
     @Mock
     private IEventRepository eventRepository;
 
+    @InjectMocks
     private BookingManager bookingManager;
-
-    @BeforeEach
-    void setUp() {
-        bookingManager = new BookingManager(
-                paymentGateway,
-                notificationService,
-                eventRepository
-        );
-    }
 
     @Test
     void shouldCompleteBookingSuccessfully() {
-        // Arrange
-        BookingRequest request = new BookingRequest(
-                "CUST-001",
-                "EVENT-001",
-                2,
-                5000
-        );
+        BookingRequest request =
+                new BookingRequest("CUST-001", "EVENT-001", 2, 5000);
 
-        long expectedTotal = 10000;
-        String expectedTransactionId = "TXN-12345";
+        when(eventRepository.isSoldOut("EVENT-001")).thenReturn(false);
+        when(paymentGateway.processPayment(10000L)).thenReturn("TXN-12345");
 
-        when(eventRepository.isSoldOut("EVENT-001"))
-                .thenReturn(false);
-
-        when(paymentGateway.processPayment(expectedTotal))
-                .thenReturn(expectedTransactionId);
-
-        // Act
         BookingResult result = bookingManager.book(request);
 
-        // Assert
         assertTrue(result.successful());
-        assertEquals(expectedTransactionId, result.transactionId());
+        assertEquals("TXN-12345", result.transactionId());
 
         verify(eventRepository).isSoldOut("EVENT-001");
-        verify(paymentGateway).processPayment(expectedTotal);
+        verify(paymentGateway).processPayment(10000L);
         verify(eventRepository).saveBooking(request);
-        verify(notificationService)
-                .sendConfirmation(request, expectedTransactionId);
-
+        verify(notificationService).sendConfirmation(request, "TXN-12345");
         verifyNoMoreInteractions(
-                paymentGateway,
-                notificationService,
-                eventRepository
+                paymentGateway, notificationService, eventRepository);
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("invalidBookingRequests")
+    void shouldRejectInvalidBookingRequests(
+            String description, BookingRequest request) {
+
+        BookingResult result = bookingManager.book(request);
+
+        assertFalse(result.successful());
+        assertEquals(null, result.transactionId());
+
+        verifyNoInteractions(
+                paymentGateway, notificationService, eventRepository);
+    }
+
+    private static Stream<Arguments> invalidBookingRequests() {
+        return Stream.of(
+                Arguments.of("Null request", (BookingRequest) null),
+
+                Arguments.of("Null customer ID",
+                        new BookingRequest(null, "EVENT-001", 1, 1000)),
+                Arguments.of("Empty customer ID",
+                        new BookingRequest("", "EVENT-001", 1, 1000)),
+                Arguments.of("Blank customer ID",
+                        new BookingRequest("   ", "EVENT-001", 1, 1000)),
+
+                Arguments.of("Null event ID",
+                        new BookingRequest("CUST-001", null, 1, 1000)),
+                Arguments.of("Empty event ID",
+                        new BookingRequest("CUST-001", "", 1, 1000)),
+                Arguments.of("Blank event ID",
+                        new BookingRequest("CUST-001", "   ", 1, 1000)),
+
+                Arguments.of("Quantity below minimum",
+                        new BookingRequest("CUST-001", "EVENT-001", 0, 1000)),
+                Arguments.of("Quantity above maximum",
+                        new BookingRequest("CUST-001", "EVENT-001", 6, 1000)),
+
+                Arguments.of("Zero ticket price",
+                        new BookingRequest("CUST-001", "EVENT-001", 1, 0)),
+                Arguments.of("Negative ticket price",
+                        new BookingRequest("CUST-001", "EVENT-001", 1, -1000))
         );
     }
 }
