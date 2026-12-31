@@ -2,6 +2,9 @@ package edu.course.booking;
 
 public class BookingManager {
 
+    private static final int MIN_TICKET_QUANTITY = 1;
+    private static final int MAX_TICKET_QUANTITY = 5;
+
     private final IPaymentGateway paymentGateway;
     private final INotificationService notificationService;
     private final IEventRepository eventRepository;
@@ -40,13 +43,29 @@ public class BookingManager {
 
     private boolean isValidRequest(BookingRequest request) {
         return request != null
-                && request.customerId() != null
-                && !request.customerId().isBlank()
-                && request.eventId() != null
-                && !request.eventId().isBlank()
-                && request.ticketQuantity() >= 1
-                && request.ticketQuantity() <= 5
-                && request.pricePerTicketInCents() > 0;
+                && hasValidCustomerId(request)
+                && hasValidEventId(request)
+                && hasValidTicketQuantity(request)
+                && hasValidTicketPrice(request);
+    }
+
+    private boolean hasValidCustomerId(BookingRequest request) {
+        return request.customerId() != null
+                && !request.customerId().isBlank();
+    }
+
+    private boolean hasValidEventId(BookingRequest request) {
+        return request.eventId() != null
+                && !request.eventId().isBlank();
+    }
+
+    private boolean hasValidTicketQuantity(BookingRequest request) {
+        return request.ticketQuantity() >= MIN_TICKET_QUANTITY
+                && request.ticketQuantity() <= MAX_TICKET_QUANTITY;
+    }
+
+    private boolean hasValidTicketPrice(BookingRequest request) {
+        return request.pricePerTicketInCents() > 0;
     }
 
     private long calculateTotalAmount(BookingRequest request) {
